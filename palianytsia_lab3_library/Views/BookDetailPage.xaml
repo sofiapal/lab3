@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodel="clr-namespace:palianytsia_lab3_library.ViewModels"
+             x:DataType="viewmodel:BookDetailViewModel"
+             x:Class="palianytsia_lab3_library.Views.BookDetailPage"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+            
+            <Label Text="Title" FontAttributes="Bold" />
+            <Entry Text="{Binding BookTitle}" Placeholder="Enter book title" />
+
+            <Label Text="Author" FontAttributes="Bold" />
+            <Entry Text="{Binding Author}" Placeholder="Enter author name" />
+
+            <Label Text="ISBN" FontAttributes="Bold" />
+            <Entry Text="{Binding Isbn}" Placeholder="Enter ISBN" />
+
+            <Grid ColumnDefinitions="*, *">
+                <VerticalStackLayout Grid.Column="0" Spacing="5" Margin="0,0,10,0">
+                    <Label Text="Publication Year" FontAttributes="Bold" />
+                    <Entry Text="{Binding Year}" Keyboard="Numeric" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1" Spacing="5">
+                    <Label Text="Genre" FontAttributes="Bold" />
+                    <Entry Text="{Binding Genre}" Placeholder="e.g. Fantasy" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <Label Text="Status" FontAttributes="Bold" />
+            <Picker ItemsSource="{Binding StatusOptions}"
+                    SelectedItem="{Binding Status}" />
+
+            <Label Text="Rating (1-5)" FontAttributes="Bold" />
+            <Slider Minimum="1" Maximum="5" 
+                    Value="{Binding Rating}"
+                    MinimumTrackColor="Green"
+                    MaximumTrackColor="LightGray"
+                    ThumbColor="DarkGreen" />
+            <Label Text="{Binding Rating, StringFormat='Rating: {0:F0} stars'}" 
+                   HorizontalOptions="Center" />
+
+            <Grid ColumnDefinitions="*, *" ColumnSpacing="10" Margin="0,20,0,0">
+                <Button Grid.Column="0"
+                        Text="Save"
+                        Command="{Binding SaveCommand}"
+                        BackgroundColor="Green"
+                        TextColor="White" />
+                
+                <Button Grid.Column="1"
+                        Text="Cancel"
+                        Command="{Binding CancelCommand}"
+                        BackgroundColor="Gray"
+                        TextColor="White" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
